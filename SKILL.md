@@ -1,447 +1,260 @@
 ---
 name: tech-explainer
 description: >
-  把面向专家的技术文档转换成新手能看懂的配套讲解文档。当用户说“讲给新手听”
-  “零基础能看懂”“做个科普版”“原理拆解”“把这篇文档讲明白”“配套讲解”
-  或 “explain for beginners” 时使用。适用于调研报告、设计文档、白皮书、论文、
-  API 文档和架构说明。核心产出是逐个概念拆解、回指源文档、术语速查表、类型化配图和交付前七维质量评审，
-  而不是压缩摘要或简单改写。需要配图时协作调用 diagram-design。
+  Turn expert-oriented technical material into accurate, beginner-friendly explanations.
+  Use when a user asks to explain a technical document, paper, white paper, API, design,
+  architecture, protocol, algorithm, or complex mechanism for newcomers; create a companion
+  guide; unpack prerequisites; or improve an explanation for a specific audience.
+  Works across languages: detect the source language and follow the user's requested output
+  language, defaulting to the source language when no preference is given. Supports
+  multilingual source material and cross-language explanations.
 ---
 
-# 技术文档新手讲解版生成
+# Tech Explainer — Universal Technical Explanation
 
-把一篇面向专家的技术文档，转换成一份新手能看懂的配套讲解文档。源文档保持不动，讲解文档独立成篇，两者并排对照阅读。
+Transform expert-oriented technical material into an accessible, accurate, traceable companion explanation for the intended audience. Do not merely shorten or paraphrase the source. Preserve the source document, reorganize the knowledge for learning, and make the explanation independently understandable.
 
-## 1. 核心理念
+The skill is language-independent. Apply the same technical standards in every language; localize wording, examples, formatting, and presentation without localizing or changing technical facts.
 
-新手读不懂技术文档，往往不是因为缺乏能力，而是因为文档把一串概念当作已知直接使用。例如一句话里堆了“Transformer、注意力机制、O(n²)、上下文窗口”四个未解释的词，任何一个没打牢，后面都可能变成听不懂的名词串。
+## 1. Core principles
 
-因此，本技能遵循三条原则：
+1. **Build foundations before complexity.** Identify prerequisite concepts and explain them before dependent mechanisms, applications, attacks, or trade-offs.
+2. **Explain mechanisms, not just names.** A definition tells readers what something is; a useful explanation also shows how it works, why it exists, and what follows from it.
+3. **Use analogies carefully.** Analogies should provide a familiar mental model, map to the actual mechanism, and be followed by the real technical explanation. Omit weak or culturally obscure analogies.
+4. **Preserve traceability.** Connect explanations to source sections, pages, figures, tables, examples, or data when those locations can be verified.
+5. **Do not invent certainty.** Separate source facts, independently verified facts, background context, inference, and recommendations. Mark unresolved claims as unverified.
+6. **Adapt the explanation, not the facts.** Audience level and language may change the presentation, but must not change technical behavior, constraints, numbers, or conclusions.
 
-1. **先打地基再盖楼。** 先讲系统本身怎么工作，再讲机制，最后讲它受到的攻击、利用或滥用。理解攻击之前，必须先理解它所针对的系统。概念依赖关系决定讲解顺序。
-2. **抽象概念尽量配生活化类比。** 注意力机制、KV Cache、RDMA 等概念需要熟悉的认知锚点。类比必须与机制一一对应，不能只追求形象。映射牵强时，宁可不用类比。
-3. **回指源文档。** 讲解文档不是替代源文档，而是它的“前置可读层”。每讲一个概念，都应尽可能回指源文档中的数据、案例或章节，让两份文档形成对照阅读闭环。
+## 2. When to use this skill
 
-## 2. 适用范围
+### Suitable tasks
+- Explaining research papers, technical reports, white papers, design documents, architecture descriptions, API references, standards, and protocol specifications.
+- Creating beginner-friendly or cross-functional companion guides.
+- Explaining algorithms, system mechanisms, dependencies, and technical trade-offs.
+- Turning dense expert material into a structured learning path while retaining source traceability.
 
-### 适用
+### Not the primary workflow
+- Pure translation without explanation.
+- Short summaries whose main goal is compression.
+- Copyediting or formatting unrelated to a technical explanation.
+- Code review or implementation debugging.
 
-- 调研报告、设计文档、白皮书
-- 学术论文、API 文档、架构说明
-- 信息密集、术语较多、面向专家的技术材料
-- 用户希望把复杂技术讲给新人、非专业读者或跨团队成员听的场景
+If a user asks only for translation or summarization, perform that task directly rather than forcing the full explanation workflow. If the request combines translation with teaching, use this skill.
 
-### 不适用
+## 3. Language and audience policy
 
-- 单纯摘要或缩写：使用摘要/压缩工作流
-- 翻译：使用翻译工作流
-- 独立的排版或标点修复：按用户要求直接处理；本技能的七维评审用于讲解文档交付
-- 代码审查：使用 code-review
+Apply the detailed rules in references/language-policy.md.
 
-判断标准：用户要的是“更短”或“换语言”，不触发本技能；用户要的是“让看不懂的人看懂”，才触发本技能。
+1. Detect the language or languages used in the source material.
+2. Follow an explicit output-language request exactly. If none is specified, use the dominant language of the source. If the source is genuinely multilingual and the intended output language cannot be inferred, ask one concise clarification.
+3. If the user specifies an audience, use that audience's knowledge level, role, and purpose. Otherwise assume an intelligent newcomer with general literacy but no specialist background in the topic.
+4. Preserve canonical technical names, product names, protocol fields, code identifiers, API names, commands, file paths, and standard acronyms as written. Explain them in the target language where useful.
+5. For cross-language output, do not translate identifiers or silently replace a standard term with a locally popular but technically different term.
+6. Localize spelling, punctuation, date/time, number formatting, units, and examples only where appropriate and safe. Never convert values in a way that changes technical meaning.
+7. If the user requests multiple language versions, keep their technical claims and structure aligned. Do not assume that literal sentence-by-sentence translation is desirable.
+8. Do not infer nationality, culture, or personal background from language. Choose broadly understandable examples; ask about regional conventions only when they materially affect the deliverable.
 
-## 3. 工作流程
+## 4. Workflow
 
-### 第一步：通读源文档，建立概念清单
+### Step 1 — Understand the source and the task
 
-完整阅读源文档，列出所有对新手不友好的技术概念。判断标准：一个词如果新手无法在不查资料的情况下理解，就应进入清单。宁多勿漏。
+Read the complete source material available to you. Establish:
+- Document purpose, scope, intended audience, and central claims.
+- Systems, components, versions, standards, assumptions, and constraints.
+- What the user wants readers to understand or be able to do.
+- Output language, audience level, format, and any requested depth.
 
-概念类型包括但不限于：
+Do not claim to have read inaccessible pages, attachments, or external references.
 
-- 缩写与术语：DDoS、KV Cache、RDMA、RCE、CVSS
-- 算法与数学概念：O(n²)、梯度、嵌入空间
-- 系统机制：调度器、批处理、缓存淘汰
-- 攻击手法：投毒、侧信道、模糊测试
-- 框架与产品名：Ray、vLLM、Hugging Face
+### Step 2 — Extract the concept inventory
 
-概念清单只覆盖源文档中出现的概念。讲解时额外引入的术语（以下简称“自引术语”），例如解释源概念时顺带使用的行话、类比借用的领域词、配图标签中的词，应在初稿完成后单独审计。
+List concepts that a newcomer is unlikely to understand without additional explanation. Include:
+- Terms, acronyms, and domain-specific vocabulary.
+- Algorithms, mathematical ideas, metrics, and data structures.
+- Components, interfaces, protocols, and system mechanisms.
+- Prerequisites, assumptions, failure modes, and security or operational concepts.
+- Product or framework names when understanding their role matters.
 
-### 第二步：按依赖关系排序
+The inventory should be grounded in the source. Track extra terminology introduced by the explanation separately so it can be audited later.
 
-把概念按依赖关系排序：被其他概念依赖的基础概念先讲，依赖其他概念的内容后讲。
+### Step 3 — Map dependencies and build the learning order
 
-常见分层：
+Create a prerequisite map. Explain foundational concepts before concepts that depend on them. A typical progression is:
+1. Context and basic units.
+2. Components and system boundaries.
+3. Core mechanisms and data/control flow.
+4. Algorithms, design choices, and trade-offs.
+5. Use cases, failure modes, attacks, or implications.
 
-1. **基础概念：** 系统的基本单位与度量，例如 token、计价单位。
-2. **系统机制：** 系统如何工作，例如注意力机制、KV Cache、调度器。
-3. **利用、攻击与滥用：** 系统如何被利用，例如 DoS、投毒、侧信道。
+Adapt this structure to the source. Do not add empty sections merely to match a template.
 
-硬性规则：讲解一个概念时，它依赖的所有前置概念必须已经讲过。如果讲到“某攻击打 KV Cache”，而 KV Cache 尚未解释，就必须先补齐 KV Cache 的讲解。
+### Step 4 — Explain each important concept
 
-排序完成后，建立章节骨架。安全和系统类文档通常适合采用“先讲系统如何工作，再讲攻击者如何利用”的主线，但应根据源文档实际内容调整。
+For each key concept, provide the elements needed for understanding. These may be woven into prose rather than presented as rigid repeated headings:
+- A concise and technically correct definition.
+- Why the concept exists or what problem it addresses.
+- How it works, including relevant inputs, state, sequence, and outputs.
+- A suitable analogy, if it genuinely helps.
+- Important boundaries, assumptions, limitations, or common misunderstandings.
+- A natural connection to the next concept.
 
-### 第三步：逐个概念讲解
+**Analogy discipline**
+- Map the important roles and relationships accurately.
+- Prefer examples familiar to a broad audience.
+- Avoid culturally narrow references unless the audience context supports them.
+- Do not let an analogy replace the real mechanism.
+- If the analogy requires extensive explanation or distorts the mechanism, omit it.
 
-每个概念应包含以下三种内容，但不必机械地分成三个小标题：
+**Self-introduced terminology**
+- Explain unfamiliar technical terms at first use.
+- Remove unnecessary jargon when a plain expression is clearer.
+- Include secondary terms in the glossary.
+- Audit terms in prose, tables, captions, and diagram labels.
 
-1. **一句话定义：** 先用准确、简洁的话说明它是什么。
-   - 例：“KV Cache：缓存已经计算过的中间结果，以加速后续生成。”
-2. **生活化类比：** 选择读者熟悉的场景解释机制。
-   - 例：“像超市收银台先来先服务，前面顾客买了一车东西，后面只买一瓶水的人也要等待，这体现了队头阻塞。”
-3. **衔接下一概念：** 说明这个概念为什么会引出下一个问题。
-   - 例：“KV Cache 占用显存，因此显存可能成为系统瓶颈；接下来需要理解攻击者如何利用这一点。”
+### Step 5 — Trace explanations to the source
 
-#### 类比纪律
+Where possible, cite the source location:
+- Section or heading.
+- Page number.
+- Figure, table, equation, code sample, or named example.
+- Paragraph or other stable locator when page numbers are unavailable.
 
-- 映射必须成立。类比中的角色应能对应机制中的关键要素。
-- 一个概念优先使用一个类比，不要堆叠多个类比。
-- 类比是理解抓手，不是技术本体。类比结束后应回到真实技术机制。
-- 如果类比需要大量解释才能成立，应放弃类比，直接解释机制。
-- 不要在类比后再机械地逐项翻译“类比中的 X 对应技术中的 Y”；好的类比应自然成立。
+Never guess a page number, section, or figure. If only a broad location is known, say so. Clearly label supplementary context that does not come from the source.
 
-#### 自引术语纪律
+### Step 6 — Audit terminology and build the glossary
 
-- 顺带使用的行话必须在首次出现时就地解释。例：“模型在约 1.2 小时里把全部数据过完一遍（即一个 epoch，指完整遍历一次训练数据）。”
-- 拿不准读者是否熟悉时，按不熟悉处理。
-- 文件、网页、表格、显卡等日常通用词无需逐词解释。
-- 类比借用的领域行话同样需要解释。例如“做多/做空”或“三局两胜制”若非读者必然熟悉，应先说明含义。
-- 核心自引术语必须就地解释；次要术语至少进入术语速查表。
+Review the complete draft for unexplained terms introduced by the explanation. Then create a concise glossary containing:
+- Important source terms.
+- Necessary self-introduced terms.
+- Terms appearing in diagrams, tables, and captions.
+- Canonical terms and their localized equivalents when this helps readers.
 
-### 第四步：回指源文档
+Each glossary entry should normally have a one- or two-sentence explanation, not a second full tutorial. Follow references/terminology-guidelines.md.
 
-讲解文档不应复制源文档全部内容，而应通过具体引用建立联系：
+### Step 7 — Design explanatory diagrams
 
-- 引用源文档中的数据或案例作为佐证。
-- 标注源文档对应章节、页码、图表或段落。
-- 对源文档没有提供的事实，不得伪装成源文档结论。
-- 无法确定精确页码或章节时，明确标注“源文档相关部分”，不要猜测位置。
+Diagrams are a standard part of the workflow when they materially improve understanding; they are not mandatory decoration. Select the most useful concepts to visualize. A short or purely conceptual document may need fewer diagrams or none.
 
-目标是让讲解文档建立直觉，源文档提供原始论据和技术细节。
+Choose a diagram type based on the mechanism:
+- Sequence, workflow, or attack path: process or sequence diagram.
+- Components, layers, or dependencies: architecture or layered diagram.
+- Before/after or design alternatives: comparison diagram.
+- State transitions: state-machine diagram.
+- Time-dependent behavior: timeline or sequence diagram.
+- Data movement: data-flow diagram.
 
-### 第五步：自引概念审计
+When the diagram-design skill is available, collaborate with it to create diagrams. Otherwise provide a precise diagram specification or editable source and state the limitation. Never claim an image was generated if it was not.
 
-初稿完成后，反查全文，专门审计讲解过程中额外引入的术语，避免“用更陌生的词解释陌生的词”。
+Diagram requirements:
+- Diagram text follows the requested output language; preserve identifiers and protocol fields.
+- Use fonts with adequate glyph coverage for the target language. Do not assume a single font works for every script.
+- Check line wrapping, text clipping, glyph rendering, contrast, arrows, connectors, and label placement.
+- Keep labels concise and consistent with the prose and glossary.
+- Audit every technical label and caption for unexplained terminology.
+- Place diagrams near the relevant explanation and include informative captions.
+- Store image assets in a clearly named images directory and use relative paths when delivering a document bundle.
 
-审计范围包括正文和类比：
+### Step 8 — Draft the companion document
 
-1. 扫描正文、类比和图注，列出不在源文档概念清单中、且不是日常通用词的技术词。
-2. 对每个自引术语逐一处理：
-   - 前文已经解释：通过。
-   - 首次出现处缺少解释：补充半句话或括号解释。
-   - 删除后不影响文意：删除，换成通俗说法。
-3. 核心自引术语必须就地解释；次要术语至少进入术语速查表。
-4. 将审计得到的自引术语清单并入下一步速查表。
+Default to Markdown unless the user requests another format. A useful structure is:
 
-配图尚未生成时，图内标签术语在第七步单独审计，标准与本步骤相同。
+~~~markdown
+# [Topic]: A Beginner-Friendly Technical Guide
 
-### 第六步：术语速查表
+> Companion guide to [source document]. See the source for original evidence and detail.
 
-在文档末尾附“术语速查表”，收录全文出现过的技术术语，包括：
+## What this guide explains
 
-- 源文档中出现的术语。
-- 讲解过程中引入的自引术语。
-- 类比借用且读者可能不熟悉的领域词。
-- 配图标签中出现的技术词。
+## 1. Context and prerequisites
 
-术语混合放在同一张表中，不需要区分来源。每个术语只给一句话解释，不写成长篇说明。
+## 2. Foundational concepts
 
-示例：
+## 3. How the system works
 
-| 术语 | 一句话解释 |
-| --- | --- |
-| KV Cache | 缓存已经计算过的中间结果以加速生成，但会占用 GPU 显存。 |
-| 队头阻塞 | 队列前面的任务迟迟无法完成，导致后面的任务也无法继续处理。 |
+## 4. Important mechanisms and design choices
 
-### 第七步：配图
+## 5. Applications, limitations, or security implications
 
-配图是标准产出环节，不是可选项。空间结构、流程顺序和时序演进通常难以仅靠文字讲清楚。应优先为可视化收益高的概念配图，而不是为了数量凑图。
+## Glossary
 
-#### 7.1 选择图类型
+## Source references
+~~~
 
-- 有流程或顺序的概念（写入路径、调度两阶段、攻击链步骤）：流程图（Process）或时序图（Timeline）。
-- 有空间或层级结构的概念（分层架构、组件关系、依赖栈）：架构图（Architecture）或层级图（Layer stack）。
-- 有前后或方案差异的概念（传统与 AI DDoS、两种 Compaction 策略）：对比图（Architecture delta）。
-- 有状态流转的概念（队列流转、调度抢占、退避）：状态图（State machine）。
-- 纯定义性概念（token、KV Cache 的定义）：通常文字和类比足够；若它是后续多张图的核心要素，可配一张结构图作为视觉锚点。
+Adapt headings and section count to the source. Do not include empty or repetitive sections. Keep the source document unchanged and deliver the explanation as a separate artifact.
 
-#### 7.2 生成与嵌入规范
+## 5. Writing and localization standards
 
-挑选可视化收益最高的 3—8 个概念点，每个概念原则上单独一张图。若文档较短或图示收益有限，可少于 3 张；不得为了达到数量而堆图。
+Apply references/localization-guidelines.md and use the following universal rules:
+- Write naturally in the target language. Avoid literal translation, awkward calques, filler, exaggerated claims, and formulaic transitions.
+- Match the requested formality. Default to clear, moderately formal technical prose.
+- Vary sentence and paragraph structure according to the complexity of the idea; do not force every concept into an identical definition–analogy–transition pattern.
+- Prefer concrete verbs and precise claims over vague emphasis.
+- Use headings that describe content rather than announce generic takeaways.
+- Keep technical terms consistent. Introduce the canonical term and acronym at first use when relevant.
+- Preserve code, commands, identifiers, URLs, protocol syntax, and mathematical notation exactly unless the user explicitly asks to transform them.
+- Apply target-language punctuation and typography conventions consistently.
+- Do not impose Chinese-specific punctuation, quotation marks, or wording rules on other languages.
 
-需要生成配图时，协作调用 `diagram-design` 技能：
+## 6. Seven-dimension quality review
 
-1. 为每个概念确定视觉类型。
-2. 按对应类型的布局规范绘制 HTML + SVG。
-3. 运行 `self_check.py` 并修复检查发现的问题。
-4. 导出 PNG，并在渲染器中逐张检查。
+A final explanation must pass a seven-dimension review. Detailed criteria and reporting guidance are in references/quality-review.md.
 
-视觉规范：
+1. **Accuracy:** Technical claims, mechanisms, parameters, versions, and causal relationships are correct and supported.
+2. **Completeness:** Required prerequisites, steps, assumptions, boundaries, and important exceptions are covered.
+3. **Consistency:** Terminology, names, values, units, versions, structure, prose, tables, and diagrams agree.
+4. **Readability:** The structure, vocabulary, sentence complexity, examples, and visual aids suit the intended audience.
+5. **Language mechanics:** Grammar, spelling, punctuation, typography, capitalization, and formatting follow the target language's conventions.
+6. **Generic or AI-like writing patterns:** Remove empty filler, repetitive transitions, unsupported grand claims, formulaic parallelism, and templated phrasing. Judge in context; do not delete useful phrases mechanically.
+7. **Register and tone:** Keep the tone appropriate to the requested audience and document type. Remove unintended slang, excessive informality, stiff translationese, or inappropriate academic formality.
 
-- SVG 字体统一使用微软雅黑；不要使用 Geist、Instrument Serif 等设计字体。
-- 节点代表具体实体（服务器、数据库、集群、终端、云服务等）时，优先加载 `diagram-design` 的 `primitive-icons.md` 图标库，以合适图标替代纯文字方框。
-- 图标用于识别，不用于堆砌。同一张图中图标种类原则上不超过 3—4 种。
-- 图嵌入对应章节正文之后，并添加图注：`*图 N：标题——一句话要点*`。
-- 文档开头添加配图目录，按图号列出标题与所在章节。
-- HTML 源文件和 PNG 放在 `images/` 子目录。
-- 正文使用相对路径引用图片：`![标题](images/xxx.png)`。
+For technical cross-checking:
+- Inspect source code, configuration, standards, or runtime behavior only when they are available and relevant.
+- Distinguish a documentation error from a possible implementation defect.
+- If the source is the only evidence, validate internal consistency but do not claim independent verification.
+- Mark unverifiable claims as unverified and identify what evidence would be needed.
 
-#### 7.3 配图质量纪律
+Classify findings:
+- **Critical — factual error:** A false or misleading claim that could create incorrect understanding or cause an operational mistake.
+- **Major — omission or inconsistency:** Missing prerequisites, steps, constraints, or contradictions that materially affect understanding.
+- **Minor — expression improvement:** Readability, language mechanics, tone, formatting, or diagram presentation issues.
 
-- 图服务于理解，不凑数。一张图只讲一个核心概念；复杂机制应拆图。
-- 正文建立直觉，图片呈现技术结构；图注承接正文，不要简单重复正文原话。
-- 连接线不得穿越文字、节点或被遮罩矩形覆盖。
-- 箭头标签放在线条旁边，不要压在线条上。
-- 多条平行水平线至少保留 24px 间距。
-- 产图后必须逐条目视检查线段从起点到终点是否完整、可见、无遮挡。
-- 图内节点和箭头标签若出现正文未讲过的术语，必须在图注或正文就地解释，并加入术语速查表。
+By default, fix confirmed issues and recheck affected prose, glossary entries, captions, and diagrams. If the user asks for a report only, do not silently rewrite the document. Report the number and severity of findings, fixes made, remaining uncertainties, and strengths.
 
-## 4. 讲解质量标准
+## 7. Common failure modes
 
-讲解文档定位为“中度书面化的技术博客”：保留清晰的第二人称表达和主动语态，避免过度口语化，也避免论文式堆砌。
+- Explaining an advanced attack or feature before explaining the system it affects.
+- Repeating the source in simpler words without reorganizing the knowledge.
+- Using a vivid but technically inaccurate analogy.
+- Explaining one unfamiliar term with several even less familiar terms.
+- Introducing jargon in a diagram that never appears in the prose or glossary.
+- Guessing source locations, citations, code paths, or validation results.
+- Translating product names, identifiers, commands, or protocol fields that should remain canonical.
+- Producing literal translations that sound unnatural in the target language.
+- Applying one language's punctuation or typography rules to another.
+- Creating diagrams for decoration rather than comprehension.
+- Forcing every section into the same template or adding a generic motivational conclusion.
 
-### 4.1 语言纪律
+## 8. Collaboration
 
-避免 AI 味套话，包括但不限于：
+- **diagram-design:** Use for architecture, process, sequence, state-machine, data-flow, and comparison diagrams.
+- **docx:** Use when the user requests a Word document; preserve image references and document structure.
 
-- “触目惊心”“多重重拳”“颠覆性后果”
-- “一枚硬币的两面”“想象空间”
-- “本质上”“值得注意的是”“不难发现”
-- “综上所述”“换句话说”“显而易见”
-- “毋庸置疑”“不言而喻”“由此可见”
-- “总而言之”“一言以蔽之”“众所周知”
+Do not require a separate document-review skill. The seven-dimension review is built into Tech Explainer.
 
-命中时应删除或改写为自然表达。
+## 9. Delivery checklist
 
-避免不必要的口语词：
-
-- “撑满”改为“填满”
-- “塞入”改为“注入”
-- “吃满”改为“占满”
-- “烧 GPU”改为“耗尽 GPU 资源”
-- “香饽饽”改为“高价值目标”
-
-行业黑话可以保留，但首次出现时应加引号并解释。不要为了升华主题而在每节结尾添加口号、排比或刻意对仗。
-
-### 4.2 结构去模板化
-
-- 不要给每个段落贴“一句话定义”“生活化类比”“衔接”等元标签。这些是写作过程中的脚手架，不是成品正文。
-- “一句话定义”可在概念首次出现时作为强调引导，但整篇不超过两次。
-- 不要每节都以“下一节讲……”收尾。使用设问、自然承接，或直接进入下一节。
-- 不要让每节都采用等长的“定义→类比→衔接”三段式。根据概念难度调整篇幅和结构。
-- 不要在类比后机械添加逐项映射说明。
-- 不要每段都用加粗引导词开头。
-- 完稿后通读全文。如果连续三节采用相同段落结构和句式，应重写其中一节以打破机械感。
-
-### 4.3 标点与编号
-
-- 中文正文统一使用全角标点：，。：；？！（）。
-- 半角符号仅用于代码、行内代码、英文/数字组合和 URL 等必要场景。
-- 一级标题编号使用阿拉伯数字，例如 `## 1. 标题`；二级标题例如 `### 1.1 标题`，层级保持一致。
-- 引号全文统一。
-
-### 4.4 术语一致性
-
-- 同一概念全文使用同一个名称，不随意换称呼。
-- 术语首次出现时给出原文和缩写，例如“链式思考（Chain-of-Thought，CoT）”，后文使用简称。
-- 自引术语与源文档术语同等对待：首次出现时解释，解释深度按核心/次要等级处理。
-
-## 5. 输出格式
-
-默认产出 Markdown 文档，建议命名为：
-
-`<源文档名>_技术原理讲解.md`
-
-与源文档放在同一目录，源文档保持不变。推荐结构：
-
-```markdown
-# <源文档主题>：技术原理讲解（新手版）
-
-> 本文是《<源文档名>》的配套讲解文档。
-> 建议两份文档对照阅读：先看本文建立直觉，再回源文档看实证。
-
-## 配图目录
-（按图号列出标题与所在章节）
-
-## 1. 为什么需要单独讲技术原理
-（指出源文档中一句对新手不友好的内容，说明本文将拆解哪些概念）
-
-## 2. 基础概念
-（最底层概念，先打地基）
-
-## 3. 系统机制
-（系统如何工作）
-
-## 4. 利用、攻击或滥用
-（系统如何被利用；按源文档主题调整）
-
-## N. 术语速查表
-（术语 → 一句话解释）
-```
-
-实际章节数量和名称应按源文档内容调整，不要为了套模板而添加空章节。
-
-如果用户只要求在对话中讲解、没有要求文件交付，可以先在对话中提供内容；若用户要求配套文档，则生成独立 Markdown 文件。若无法访问 `diagram-design` 或无法实际生成图片，应如实说明，并提供图类型、图示说明或可执行的绘图源文件，不得声称图片已生成。
-
-## 6. 常见反模式
-
-- **跳过地基直接讲攻击：** 新手还不知道 KV Cache 是什么，就直接解释如何攻击 KV Cache。
-- **类比形似而神不似：** 比喻听起来生动，但映射关系不成立。
-- **复制源文档再加几句解释：** 讲解文档应按新手认知重新组织，而不是照搬源文档章节。
-- **通篇停留在比喻里：** 类比是抓手，不是技术本体；最终必须回到真实机制。
-- **术语速查表缺失或过长：** 速查表应覆盖所有关键术语，每项只给一句话解释。
-- **引入新行话却不解释：** 用更陌生的词解释陌生的词，会增加理解障碍。
-- **配图堆砌或缺失：** 只为关键机制配图；复杂机制不能只靠文字硬讲。
-- **强行升华拔高：** 每节结尾凑口号、堆排比，会损害可信度。
-
-## 7. 与其他技能协作
-
-- **diagram-design：** 负责流程图、架构图、时序图、状态图和对比图的设计与生成。按第 3.7 节选择图类型，并遵循配图质量纪律。
-- **docx：** 用户需要 Word 版本时，将 Markdown 讲解文档转换为 DOCX；保留图片和相对路径关系。
-
-## 8. 交付前七维质量评审
-
-讲解初稿和配图完成后，必须执行本节评审。评审对象是最终讲解文档及其配图文字；源文档和可访问的代码、配置、系统行为是事实核验依据。评审不是另写一份泛泛的审稿意见，而是要发现问题、说明依据并给出可直接采用的修订文本。
-
-### 8.1 评审上下文
-
-先确定文档类型、目标读者、用途和书面化程度。默认定位为“中度书面化的技术讲解文档”：保留主动语态和适度的第二人称，不使用聊天式口吻。识别文档涉及的系统、模块、版本和范围；区分源文档明确给出的事实、讲解者补充的背景知识以及建议性判断。
-
-### 8.2 七个评审维度
-
-按以下顺序评审。准确性、完整性、一致性和可读性是内容质量底线；标点、AI 味和口语化是表达质量门禁。
-
-**1. 准确性（最高优先级）**
-
-- 技术描述是否与源文档、代码实现、配置和实际调用链一致。
-- 路径、参数、版本号、命令、默认值、数据和示例是否正确。
-- 流程、架构关系、协议行为和因果关系是否准确。
-- 是否引用过时、已废弃或未经证实的信息。
-- 严格区分“文档事实错误”和“实现本身可能存在的问题”；本技能评审文档，不擅自把代码问题报告成文档错误。
-
-**2. 完整性**
-
-- 新手理解主题所需的基础概念是否齐全，概念依赖是否存在断层。
-- 关键步骤、前置条件、依赖关系、边界条件和异常场景是否说明。
-- 是否解释了重要数据、图表、缩写和关键结论。
-- 读者能否依据文档完成预期理解或操作，是否仍依赖未说明的信息。
-
-**3. 一致性**
-
-- 同一术语是否全文统一，首次出现时是否给出中英文全称或缩写。
-- 数字、单位、版本、路径、参数、组件名称是否前后一致。
-- 正文、表格、图注和图中节点是否相互吻合。
-- 章节之间是否存在定义冲突、逻辑矛盾或重复表达。
-- 目录、标题层级、编号、列表和代码块格式是否统一。
-
-**4. 可读性**
-
-- 标题是否准确，章节层次是否清楚，段落是否过长或过碎。
-- 句子是否简洁明确，有无歧义、长定语和不必要的抽象表达。
-- 类比是否帮助理解且没有歪曲技术机制。
-- 表格、流程图和架构图是否真正降低理解成本。
-- 中英文混排是否自然，术语首次出现是否提供必要说明。
-
-**5. 标点规范**
-
-- 中文正文统一使用全角标点：，。：；？！（）。
-- 半角标点只用于代码块、行内代码、URL、英文表达及必要的数字/技术语法场景。
-- 检查汉字与半角标点直接相邻的情况，例如“请求,随后”应改为“请求，随后”。
-- 引号风格统一，中文语境优先使用「」；括号根据内容和语境统一使用全角或半角。
-- 统计全文标点分布，检查系统性混用，不能只修正个别句子。
-- 不修改代码、命令、URL、协议字段或其他具有语法意义的标点。
-
-**6. AI 味与机器生成痕迹**
-
-逐项检查以下八类问题。词表命中只作为定位线索，必须结合上下文判断，不得机械删除有实际语义的表达。
-
-1. **空转套话标签：** “关键洞察：”“一句话：”“经验法则：”“核心记住一句话：”“小结一下：”“总结来说：”等段首/段尾标签。能融入正文就融入，不能增加信息就删除。
-2. **凑字废话词：** “值得注意的是”“不难发现”“显而易见”“值得一提的是”“毫无疑问”“毋庸置疑”“不言而喻”“由此可见”“众所周知”“进一步来说”“从某种意义上说”“值得深入探讨”“在某种程度上”等。删除后不损失信息的，应删除。
-3. **翻译腔句式：** “好消息是……”等生硬表达；“不仅……还……”堆叠；“是能够实现的”等冗长“是……的”结构；不必要的被动语态。改为自然、直接的中文。
-4. **过度工整的排比/对偶：** 连续列表项句式雷同、长度刻意一致、每节结尾强行对仗。打散结构，按信息关系组织内容。
-5. **强行升华拔高：** “让我们……”式口号、每节末尾凑韵、空泛排比，以及没有具体含义的“赋能”“打造闭环”等表达。该停就停。
-6. **空洞修饰词：** “强大的”“高效的”“优雅的”“无缝的”“全面的”“深度的”“卓越的”“极致的”“丰富的”“全方位”等没有量化或事实支撑的形容词。改成具体机制、指标或可验证描述。
-7. **机械过渡与模板化结构：** “接下来我们来看”“下面我们来分析”以及机械的“首先、其次、最后”；连续多段采用相同的总起、分述、总结结构。改用有信息量的自然衔接。
-8. **“的”字过密与长定语：** 单段“的”字数/段落字数超过 5% 时标记复查；拆分过长定语，删去不必要的“地”和“的”。该比例是审查提示，不是硬性判错标准。
-
-可用以下词表辅助扫描正文，扫描时排除代码块和行内代码：
-
-- 套话词：`回头看|本质上|换句话说|综上所述|值得注意的是|值得一提的是|让我们|需要注意的是|不难发现|显而易见|由此可见|毋庸置疑|不言而喻|众所周知|进一步来说|从某种意义上说|值得深入探讨|在某种程度上|总而言之|一言以蔽之|毫无疑问|的是|的方向所在`
-- 空洞修饰词：`强大的|高效的|优雅的|无缝的|全面的|深度的|卓越的|极致的|丰富的|全方位`
-- 机械过渡：`接下来我们|下面我们|让我们来看|首先.*其次.*最后`
-- 结构性检查：连续三条以上句式高度雷同的列表项；连续三节段落结构相同。
-
-**7. 口语化与语体正式度**
-
-先确认文档定位，再决定修改尺度。默认技术讲解文档采用中度书面化：可以保留克制的“你”和主动语态，但应替换聊天式词汇。规范、论文和正式运维手册可采用高度书面化表达。
-
-- 动词口语化： “吃”“塞进”“撑到”“挤牙膏”“爆窗”“干活”等，按语境改为“占用”“载入/注入”“扩充至”“逐项补充”“超出上限”“执行”等。
-- 口语副词和短语： “没用”“那点”“那么恐怖”“老老实实”“记死数字”“后面再没碰过”等，改为书面表达。
-- 第二人称口语指令：避免“别……”“你……去”“你要……”等随意指令；保留必要的读者引导，不必一律改成被动句。
-- 口语化收束和口号：如“钱省了，速度也快了”“把活干好”“跑顺”，改为“成本降低、处理速度提升”“按要求完成”“稳定运行”等具体表达。
-- 标题、表格、图注和流程图节点也要检查，确保图文语体一致。
-
-可辅助扫描：`干活|老老实实|挤牙膏|爆窗|塞进|吃 token|撑到|赖在|没碰过|记死|来救|活儿|把活|跑顺|没用，看|变卡|那么恐怖|抠门`。命中后结合语境判断，排除代码、命令和确有必要的原话引用。
-
-### 8.3 技术交叉验证
-
-对可验证的技术声明进行交叉核验：
-
-- 有代码仓库时，读取源文件，核对文件路径、函数名、参数和调用链。
-- 有配置文件时，核对环境变量、默认值、端口、路径和版本。
-- 有系统或运行环境访问权限时，核对实际执行结果和运行行为。
-- 以源文档为唯一输入时，只能核验文档内部证据和逻辑；无法外部验证的内容标记为“待验证”，不得伪造代码路径、行号或验证结论。
-- 主观判断和建议性内容不作为事实核验对象。
-
-### 8.4 问题分级与报告
-
-按严重程度输出问题：
-
-- 🔴 **事实错误：** 与源文档、代码或系统事实不符，可能导致读者形成错误认知或操作失败。
-- 🟡 **遗漏或不一致：** 缺少关键前提、步骤或边界，或正文、图表之间存在矛盾，影响理解或操作。
-- 🟢 **表达优化：** 可读性、标点、AI 味、口语化和格式问题，不影响核心事实正确性。
-
-每个问题应包含章节位置、问题描述、证据或判断依据、具体修复建议；适用时提供可直接替换的改写文本。优先报告影响正确性和可操作性的高优先级问题，控制反馈数量，避免把细枝末节堆成冗长清单。报告末尾列出文档亮点。
-
-默认评审报告格式：
-
-```markdown
-## 文档评审报告
-
-### 总结
-评审文档：[文档标题]
-发现 N 个问题（X 个事实错误，Y 个遗漏/不一致，Z 个表达优化）
-
-### 🔴 事实错误
-**[章节位置] 问题标题**
-问题描述：……
-验证依据：[源文档章节 / 代码路径:行号 / 配置文件:行号；无法验证时明确标注]
-建议修复：……
-
-### 🟡 遗漏或不一致
-**[章节位置] 问题标题**
-问题描述：……
-建议补充/修正：……
-
-### 🟢 表达优化
-**[章节位置] 问题标题**
-问题描述：……
-建议改写：……
-
-### ✅ 亮点
-[值得肯定的结构、解释、证据或图示实践]
-```
-
-### 8.5 修订与复核
-
-- 对确认的问题直接修订讲解文档；除非用户要求只提供报告，否则默认完成修订，而不止列出问题。
-- 修订时保持技术含义不变，不为追求“更顺”而改动事实、数值或限定条件。
-- 修改后重新检查受影响的段落、术语表、图注和图内标签；涉及技术事实的修改应重新核验。
-- 交付时说明评审发现的问题数量、已修复项和仍待验证项。没有实际执行的验证不得标记为通过。
-
-## 9. 完成前检查清单
-
-交付前逐项确认：
-
-- [ ] 已完整阅读源文档，并建立概念清单。
-- [ ] 概念按依赖关系排序，没有先讲后置概念。
-- [ ] 关键概念解释准确，类比映射成立。
-- [ ] 每个概念都尽可能回指源文档的章节、数据或案例。
-- [ ] 已完成自引术语审计，未用陌生术语解释陌生术语。
-- [ ] 术语速查表覆盖源术语和自引术语。
-- [ ] 已识别适合配图的关键机制，并按能力实际生成或明确说明限制。
-- [ ] 配图标签已审计，连线无穿越、遮挡或截断。
-- [ ] 语言自然，避免套话、模板化结构和强行升华。
-- [ ] Markdown 文件命名清晰，源文档未被修改。
-- [ ] 已完成准确性、完整性、一致性、可读性、标点、AI 味和口语化七维评审。
-- [ ] 关键技术声明已交叉验证；无法验证的内容已明确标注。
-- [ ] 评审问题已分级，重要问题已修复并复核；报告包含亮点和待验证项。
+Before delivery, confirm:
+- [ ] The source and requested audience are understood.
+- [ ] The output language follows the user's instruction or the language policy.
+- [ ] Concepts are inventoried and ordered by prerequisite dependencies.
+- [ ] Definitions and mechanisms are technically accurate.
+- [ ] Analogies are useful, culturally appropriate, and faithful to the mechanism.
+- [ ] Source references are verifiable; uncertain locations are not guessed.
+- [ ] Self-introduced terms are audited and the glossary is complete.
+- [ ] Diagrams materially improve understanding and their labels match the target language.
+- [ ] Code, identifiers, protocol syntax, numbers, and units are preserved correctly.
+- [ ] Language mechanics and typography follow the target language.
+- [ ] The seven-dimension review is complete.
+- [ ] Confirmed issues are fixed and affected content is rechecked.
+- [ ] Unverified claims and unavailable capabilities are clearly disclosed.
+- [ ] The source document remains unchanged.
