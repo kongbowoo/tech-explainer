@@ -1,120 +1,135 @@
-# Tech Explainer
+# Tech Explainer — Global Edition
 
-**Turn expert-oriented technical documents into beginner-friendly, traceable companion guides with a built-in quality review.**
+**Turn expert technical material into accurate, accessible, traceable explanations across languages.**
 
-[English](README_EN.md) · [简体中文](README.md)
+[简体中文](README.md) · [English](README_EN.md) · [日本語](README_JA.md) · [한국어](README_KO.md)
 
-![Version](https://img.shields.io/badge/version-1.6.0-blue) ![Language](https://img.shields.io/badge/language-English%20%7C%20Simplified%20Chinese-brightgreen) ![Category](https://img.shields.io/badge/category-Documentation-lightgrey)
+![Version](https://img.shields.io/badge/version-2.0.0-blue) ![Languages](https://img.shields.io/badge/languages-Multilingual-brightgreen) ![Type](https://img.shields.io/badge/type-Skill-lightgrey)
 
-Tech Explainer is a documentation skill for explaining complex technical material to readers who are new to the subject. It does more than summarize or rephrase the source: it identifies unfamiliar concepts, orders them by prerequisite relationships, explains each concept in accessible language, and connects the explanations back to the original document.
+Tech Explainer is a universal technical explanation skill for a global audience. It does more than summarize or rephrase expert material: it identifies unfamiliar concepts, maps prerequisites, explains real technical mechanisms, and builds a learning path through source traceability, terminology management, diagrams, and quality review.
 
-A mandatory seven-dimension review is built into the delivery workflow. It checks technical accuracy, completeness, consistency, readability, punctuation, AI-generated writing patterns, and colloquial language.
-
-The skill is suitable for cybersecurity, cloud-native systems, AI/LLM infrastructure, network protocols, distributed systems, software architecture, and other terminology-heavy technical domains.
+**Core principle: Technical accuracy is universal; explanations are localized.**
 
 ## Contents
 
-- [What It Does](#what-it-does)
-- [Core Workflow](#core-workflow)
+- [Capabilities](#capabilities)
+- [Multilingual Design](#multilingual-design)
+- [Workflow](#workflow)
 - [Seven-Dimension Quality Review](#seven-dimension-quality-review)
-- [Design Principles](#design-principles)
 - [Quick Start](#quick-start)
+- [Project Structure](#project-structure)
 - [Companion Skills](#companion-skills)
-- [Deliverables](#deliverables)
 
-## What It Does
+## Capabilities
 
-| Capability | What It Does | Typical Output |
-|---|---|---|
-| Concept extraction | Finds terminology, algorithms, and mechanisms that beginners may not understand | Concept inventory and prerequisite map |
-| Dependency ordering | Organizes concepts from foundations to mechanisms and use cases | Beginner-oriented document outline |
-| Accessible explanation | Combines precise definitions, useful analogies, and technical explanations | Standalone companion guide |
-| Source traceability | Links explanations to source sections, pages, figures, tables, or data | Traceable references to the original |
-| Terminology management | Audits newly introduced jargon and consolidates terminology | Self-introduced term audit and glossary |
-| Diagram design | Selects architecture, process, timeline, state-machine, or comparison diagrams | Diagrams aligned with the explanations |
-| Quality review | Reviews content and writing across seven dimensions, then revises and rechecks | Prioritized findings and a reviewed deliverable |
+| Capability | Description |
+|---|---|
+| Concept extraction and ordering | Identify unfamiliar terms, algorithms, and mechanisms; order them by prerequisite dependencies |
+| Mechanism-first explanations | Explain definitions, useful analogies, inputs, state, process, and outputs |
+| Source traceability | Link explanations to verifiable sections, pages, figures, equations, code, or data |
+| Multilingual terminology | Preserve canonical terms and identifiers while maintaining consistent localized equivalents |
+| Localization | Adapt prose, punctuation, typography, and examples without changing technical facts |
+| Typed diagrams | Select architecture, process, sequence, state-machine, data-flow, or comparison diagrams |
+| Seven-dimension review | Review accuracy, completeness, consistency, readability, language mechanics, AI-like patterns, and register |
 
-## Core Workflow
+## Multilingual Design
 
-The skill combines explanation generation and quality control into one workflow:
+- Accept multilingual source material and cross-language explanation requests.
+- Follow an explicit output-language request.
+- If no output language is specified, default to the dominant language of the source.
+- Preserve code, commands, APIs, protocol fields, file paths, standard identifiers, and necessary canonical terms.
+- Prefer terminology from standards, specifications, and official project documentation; include localized equivalents where useful.
+- Adapt punctuation, numbers, dates, units, and typography to the target language and locale.
+- Prefer broadly understandable analogies; localization must never change the underlying mechanism.
+- Keep technical claims, caveats, and source references aligned across language versions, and review each version independently.
 
-1. **Understand the source**: Identify its purpose, audience, technical scope, and key claims.
-2. **Extract concepts**: Build a list of concepts a beginner needs to understand, including terms introduced by the explanation itself.
-3. **Order prerequisites**: Arrange concepts by dependency, covering foundations before mechanisms and use cases.
-4. **Explain concepts**: Provide accurate definitions, appropriate analogies, and the underlying technical mechanisms.
-5. **Trace to the source**: Reference relevant sections, pages, figures, tables, or data. Never guess a location that cannot be established.
-6. **Enrich the guide**: Audit new terminology, add a concise glossary, and design diagrams where visualization materially improves understanding.
-7. **Review and revise**: Run the seven-dimension review, fix confirmed issues, and recheck affected prose, glossary entries, and diagrams.
+The repository currently provides project documentation in Simplified Chinese, English, Japanese, and Korean. The skill's language policy is not limited to these four languages.
+
+## Workflow
+
+1. **Understand the task:** Establish source scope, audience, learning goal, output language, and deliverable format.
+2. **Extract concepts:** Inventory terminology, algorithms, mechanisms, and prerequisites.
+3. **Map dependencies:** Explain foundations before mechanisms, applications, and implications.
+4. **Explain mechanisms:** Combine precise definitions, useful analogies, and the actual technical process.
+5. **Trace to the source:** Link explanations to verifiable source locations; never guess pages or sections.
+6. **Manage terminology and diagrams:** Audit new terms, build a glossary, and design diagrams for key mechanisms.
+7. **Review and revise:** Run the seven-dimension review, fix confirmed issues, and recheck affected content.
 
 ## Seven-Dimension Quality Review
 
-Every deliverable must be reviewed across these dimensions:
-
-| Dimension | What Is Checked |
+| Dimension | What It Checks |
 |---|---|
-| Accuracy | Technical claims, parameters, versions, and workflows against source or implementation evidence |
-| Completeness | Prerequisites, dependencies, steps, boundaries, and failure scenarios |
-| Consistency | Terminology, data, sections, prose, tables, and diagrams |
-| Readability | Structure, sentence clarity, explanation order, and suitability for the intended audience |
-| Punctuation | Consistent full-width/half-width punctuation, quotation marks, and brackets in Chinese text |
-| AI writing patterns | Filler, translation-like phrasing, mechanical transitions, empty modifiers, and formulaic parallelism |
-| Colloquial language | Whether wording, headings, and diagram labels match the formality of technical documentation |
+| Accuracy | Technical facts, mechanisms, parameters, versions, and causal relationships |
+| Completeness | Prerequisites, key steps, assumptions, boundaries, and failure scenarios |
+| Consistency | Terminology, data, units, prose, tables, diagrams, and parallel language versions |
+| Readability | Structure, sentences, explanation order, analogies, and visual aids for the audience |
+| Language mechanics | Grammar, spelling, punctuation, capitalization, and typography in the target language |
+| AI-like writing patterns | Empty filler, mechanical transitions, formulaic parallelism, and translationese |
+| Register and tone | Suitability for the intended reader, purpose, and formality |
 
-Findings are grouped into factual errors, omissions or inconsistencies, and expression improvements. Verifiable technical claims should be checked against source code, configuration, or actual call paths when available. Anything that cannot be verified must be marked as unverified; evidence must never be fabricated. By default, the skill fixes confirmed issues and reviews the affected content again.
-
-## Design Principles
-
-- **Build foundations first**: Concept dependencies determine the explanation order. Do not explain unfamiliar terms with even less familiar jargon.
-- **Use accurate analogies**: Analogies establish intuition, but the explanation must return to the actual technical mechanism. Omit analogies when the mapping is weak.
-- **Preserve traceability**: Distinguish source facts, supplementary background, analysis, inference, and recommendations.
-- **Make diagrams earn their place**: Choose diagrams based on the mechanism being explained. Review diagram labels for terminology and writing consistency too.
-- **Review the whole deliverable**: The review includes prose, tables, captions, diagram labels, and the glossary.
-- **Never invent verification**: Do not claim code, configuration, or runtime validation unless those sources were actually inspected.
+Findings are classified as factual errors, omissions or inconsistencies, and expression improvements. Unverifiable technical claims must be marked as unverified. Evidence, code paths, and runtime results must never be fabricated.
 
 ## Quick Start
 
-### Use with a Skill-compatible assistant
+### Install for Claude Code
 
-For Claude Code, clone this repository into your personal skills directory:
-
-```bash
+~~~bash
 git clone https://github.com/kongbowoo/tech-explainer.git ~/.claude/skills/tech-explainer
-```
+~~~
 
-For project-level use, place the repository contents under:
+For project-level use, place the repository under:
 
-```text
+~~~text
 .claude/skills/tech-explainer/
   SKILL.md
-```
+~~~
 
-Follow your agent's documentation for its supported skill directory. The main entry point is [`SKILL.md`](SKILL.md), which contains the complete workflow, writing rules, diagram requirements, and seven-dimension review criteria.
+For other Skill-compatible agents and clients, follow their official installation instructions. The main entry point is [SKILL.md](SKILL.md).
 
 ### Example Prompts
 
-- "Explain this technical white paper to a complete beginner and retain references to the source sections."
-- "Create a beginner-friendly companion guide for this architecture design, including the diagrams needed to understand it."
-- "Explain the algorithm in this paper, starting with the prerequisite concepts."
-- "Review this guide for technical accuracy, AI-like writing, and colloquial language, then revise it."
+- "Explain this English research paper in Simplified Chinese for a beginner."
+- "Turn this Chinese architecture document into an English guide while preserving API and protocol fields."
+- "Explain this Japanese specification for beginners and add a glossary and diagrams."
+- "Explain this Korean technical report for newcomers and organize its key terminology."
+- "Create Chinese and English companion guides and verify that their technical claims remain aligned."
+
+## Project Structure
+
+~~~text
+tech-explainer/
+├── SKILL.md
+├── README.md
+├── README_EN.md
+├── README_JA.md
+├── README_KO.md
+├── references/
+│   ├── language-policy.md
+│   ├── terminology-guidelines.md
+│   ├── localization-guidelines.md
+│   └── quality-review.md
+├── templates/
+│   └── explanation-template.md
+└── tests/
+    └── internationalization-test-cases.md
+~~~
 
 ## Companion Skills
 
-- **diagram-design**: Design and generate architecture, process, timeline, state-machine, and comparison diagrams.
-- **docx**: Convert the Markdown guide into a Word document when requested, preserving image references.
+- **diagram-design:** Design architecture, process, sequence, state-machine, data-flow, and comparison diagrams.
+- **docx:** Convert Markdown explanations to Word when requested.
 
-The seven-dimension document review is built directly into Tech Explainer and does not require a separate document-review skill. If a companion skill or image-generation capability is unavailable, state the limitation clearly. Never claim that an image or file was generated when it was not.
+The seven-dimension review is built into Tech Explainer; no separate document-review skill is required. If a companion skill or image-generation capability is unavailable, state the limitation clearly. Never claim an image or file was generated when it was not.
 
-## Deliverables
+## Documentation and Policies
 
-Depending on the task, Tech Explainer can produce:
-
-- A concept inventory, prerequisite map, and beginner-oriented outline
-- A standalone technical explanation in Markdown
-- References connecting explanations to source sections, pages, figures, tables, or data
-- A concise glossary covering source terms and newly introduced terms
-- Supporting architecture, process, timeline, state-machine, or comparison diagrams
-- A seven-dimension review report, revised document, and list of items that remain unverified
+- [Language policy](references/language-policy.md)
+- [Terminology guidelines](references/terminology-guidelines.md)
+- [Localization guidelines](references/localization-guidelines.md)
+- [Seven-dimension quality review](references/quality-review.md)
+- [Internationalization test cases](tests/internationalization-test-cases.md)
+- [Explanation template](templates/explanation-template.md)
 
 ---
 
-**Start here:** [`SKILL.md`](SKILL.md) · **简体中文文档：** [`README.md`](README.md)
+**Start here:** [SKILL.md](SKILL.md)
