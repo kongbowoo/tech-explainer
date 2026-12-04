@@ -6,7 +6,7 @@
 
 - Skill name: `tech-explainer`
 - Version: `1.5.0`
-- Author: `w00895553`
+- Author: `kongbowoo`
 - Category: `documentation`
 - Primary language: Chinese; English trigger phrases are supported.
 
