@@ -6,18 +6,6 @@ description: >
   或 “explain for beginners” 时使用。适用于调研报告、设计文档、白皮书、论文、
   API 文档和架构说明。核心产出是逐个概念拆解、回指源文档、术语速查表、类型化配图和交付前七维质量评审，
   而不是压缩摘要或简单改写。需要配图时协作调用 diagram-design。
-metadata:
-  author: kongbowoo
-  version: 1.6.0
-  category: documentation
-  tags:
-    - 技术写作
-    - 新手讲解
-    - 科普
-    - 配套文档
-  related-skills:
-    - diagram-design
-    - docx
 ---
 
 # 技术文档新手讲解版生成
