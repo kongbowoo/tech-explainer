@@ -7,7 +7,7 @@ description: >
   API 文档和架构说明。核心产出是逐个概念拆解、回指源文档、术语速查表和图文配合，
   而不是压缩摘要或简单改写。需要配图时协作调用 diagram-design。
 metadata:
-  author: w00895553
+  author: kongbowoo
   version: 1.5.0
   category: documentation
   tags:
