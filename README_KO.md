@@ -2,7 +2,7 @@
 
 **전문 기술 자료를 정확하고 이해하기 쉬우며 출처를 추적할 수 있는 다국어 설명으로 전환합니다.**
 
-[简体中文](README.md) · [English](README_EN.md) · [日本語](README_JA.md) · [한국어](README_KO.md)
+[简体中文](README.md) · [繁體中文](README_ZH-TW.md) · [English](README_EN.md) · [日本語](README_JA.md) · [한국어](README_KO.md)
 
 ![Version](https://img.shields.io/badge/version-2.0.0-blue) ![Languages](https://img.shields.io/badge/languages-Multilingual-brightgreen)
 
