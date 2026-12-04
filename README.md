@@ -5,14 +5,14 @@
 [简体中文](README.md) | [English](README_EN.md)
 
 - Skill name: `tech-explainer`
-- Version: `1.5.0`
+- Version: `1.6.0`
 - Author: `kongbowoo`
 - Category: `documentation`
 - Language: Chinese (with English trigger phrases)
 
 ## 用途
 
-将面向专家的技术文档转换为新手能读懂的配套讲解文档。核心方法是概念依赖排序、逐个概念拆解、生活化类比、源文档回指、自引术语审计、术语速查表和类型化配图。
+将面向专家的技术文档转换为新手能读懂的配套讲解文档。核心方法是概念依赖排序、逐个概念拆解、生活化类比、源文档回指、自引术语审计、术语速查表、类型化配图，以及交付前七维质量评审（准确性、完整性、一致性、可读性、标点规范、AI 味和口语化）。
 
 ## 安装
 
@@ -40,7 +40,7 @@ git clone https://github.com/kongbowoo/tech-explainer.git ~/.claude/skills/tech-
 
 ## 依赖与协作
 
-可选协作技能：`diagram-design`、`doc-review`、`docx`。其中 `diagram-design` 用于生成类型化配图；若目标环境未安装该技能，应明确说明限制，不得声称已生成图片。
+可选协作技能：`diagram-design`、`doc-review`、`docx`。七维文档评审已内置于本技能；`doc-review` 可用于独立评审其他文档或执行更专门的评审工作。`diagram-design` 用于生成类型化配图；若目标环境未安装该技能，应明确说明限制，不得声称已生成图片。
 
 ## 文件
 
