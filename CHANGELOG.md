@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.0 — Technical Illustration Edition
+
+- Added a production-grade technical illustration workflow to the core skill.
+- Separated AI-generated visual assets from deterministic text and label rendering.
+- Added multilingual typography and Chinese glyph-rendering requirements.
+- Added diagram specifications for sequence, architecture, and technical teaching graphics.
+- Added technical-accuracy and visual quality gates, export guidance, and reusable templates.
+- Added SVG validation and PNG rendering helper scripts.
+
 ## 2.0.0 — Global Edition
 
 - Reframed Tech Explainer as a language-independent technical explanation skill.
