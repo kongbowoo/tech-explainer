@@ -241,7 +241,75 @@ By default, fix confirmed issues and recheck affected prose, glossary entries, c
 
 Do not require a separate document-review skill. The seven-dimension review is built into Tech Explainer.
 
-## 9. Delivery checklist
+
+## 10. Production-grade technical illustration pipeline (v2.1)
+
+When a user requests a technical diagram, infographic, sequence chart, teaching illustration, or annotated image, apply this pipeline in addition to the explanation workflow. The goal is to combine expressive visual design with exact, reviewable technical text.
+
+### 10.1 Separate visual generation from text rendering
+
+- Use image generation for visual assets: backgrounds, textures, hand-drawn objects, icons, decorative chalk marks, and non-text illustration.
+- Do **not** rely on image generation to render long Chinese passages, API paths, code, protocol fields, numeric values, or dense labels.
+- Render all important labels, titles, tables, captions, and technical identifiers as real text using SVG, HTML/CSS, a document renderer, or another deterministic typesetting tool.
+- If a fully raster image is requested, compose the generated visual layer and the programmatically rendered text layer into the final raster export.
+- If editable output is useful, retain SVG or another editable source alongside PNG/PDF when the toolchain supports it.
+- Never claim text is editable when it has been flattened into pixels.
+
+### 10.2 Typography and multilingual rendering
+
+Apply references/typography-rules.md and references/chinese-rendering.md.
+
+- Choose fonts with confirmed glyph coverage for the requested script. For Simplified Chinese, Source Han Sans SC / Noto Sans CJK SC are preferred defaults; for Traditional Chinese, use the corresponding TC family. Select suitable fonts for Japanese, Korean, Arabic, and other scripts rather than assuming one font covers all.
+- Use expressive handwriting only for short headings or decorative annotations. Use a highly legible sans-serif for body text and a monospace face for code, URLs, API paths, and protocol fields.
+- Define font family, size, weight, line height, and fallback explicitly. Do not depend on a machine's unspecified default font.
+- Preserve canonical spelling, case, punctuation, underscores, slashes, and version numbers in identifiers such as `POST /v1/messages`, `TLS 1.3`, and `HTTP/2`.
+- Avoid dense paragraphs inside diagrams. Rewrite as concise labels without changing meaning, or move detail into a caption/legend.
+- Check glyph fallback, line wrapping, clipping, overlap, contrast, and minimum readable size at the intended display scale.
+
+### 10.3 Diagram specification before rendering
+
+Before creating the image, prepare a compact diagram specification:
+1. Intended learning outcome and audience.
+2. Diagram type and reading direction.
+3. Nodes/actors, exact labels, and relationships.
+4. Sequence numbers and direction of every request/response arrow, if applicable.
+5. Legend, assumptions, scope, and version/protocol caveats.
+6. Output language, aspect ratio, target resolution, and visual style.
+
+For sequence diagrams, distinguish connection establishment, HTTP requests, streams, and application-level agent/tool steps. Do not equate TCP/TLS connection count with HTTP request count. Do not imply a specific protocol version, endpoint, or number of connections unless evidence supports it.
+
+### 10.4 Technical and visual quality gates
+
+Apply references/technical-accuracy.md and references/quality-gates.md. All mandatory gates must pass before delivery:
+- Content and technical claims are verified or explicitly marked as assumptions.
+- Text is rendered by a deterministic text engine, not hallucinated as image texture.
+- All labels, identifiers, numbers, and language-specific glyphs are checked.
+- Arrows, sequence order, direction, boundaries, and legends match the written explanation.
+- No text or important visual element is clipped, overlapped, or illegible.
+- The exported file opens and has the requested dimensions and format.
+
+If automated validation cannot establish a property (for example, semantic correctness of a protocol sequence), report it as a manual review item. Do not claim a quality gate passed without performing the check.
+
+### 10.5 Export and reproducibility
+
+- Prefer SVG as the editable source for diagrams with labels and geometry.
+- Export PNG at the requested dimensions; use 1920×1080 or higher for 16:9 presentation graphics when practical.
+- Export PDF when print or document embedding is requested.
+- Keep source SVG, rendering scripts, font requirements, and assets together when delivering a reusable bundle.
+- Include a short QA report listing automated checks, manual checks, unresolved assumptions, and output files.
+- If a required font or renderer is unavailable, disclose it and provide the best supported editable alternative.
+
+### 10.6 Reusable templates and scripts
+
+Use the templates in `templates/` and the helper scripts in `scripts/` where appropriate. The scripts are optional aids, not proof of semantic correctness. See:
+- `templates/chalkboard-style.md`
+- `templates/technical-diagram.md`
+- `templates/sequence-diagram.md`
+- `templates/architecture-diagram.md`
+- `scripts/validate_svg.py`
+- `scripts/render_svg.py`
+
+## 11. Delivery checklist
 
 Before delivery, confirm:
 - [ ] The source and requested audience are understood.
