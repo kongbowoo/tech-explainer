@@ -4,7 +4,7 @@
 
 [简体中文](README.md) · [繁體中文](README_ZH-TW.md) · [English](README_EN.md) · [日本語](README_JA.md) · [한국어](README_KO.md)
 
-![Version](https://img.shields.io/badge/version-2.0.0-blue) ![Languages](https://img.shields.io/badge/languages-Multilingual-brightgreen)
+![Version](https://img.shields.io/badge/version-2.1.0-blue) ![Languages](https://img.shields.io/badge/languages-Multilingual-brightgreen)
 
 Tech Explainer は、専門家向けの技術資料を初心者にも理解できる解説に変換する汎用 Skill です。単なる要約や言い換えではありません。未知の概念を抽出し、前提知識の依存関係を整理し、実際の技術的な仕組みを説明します。さらに、原文への参照、用語管理、図解、品質レビューを通じて学習しやすい構成を作ります。
 
