@@ -4,7 +4,7 @@
 
 [简体中文](README.md) · [繁體中文](README_ZH-TW.md) · [English](README_EN.md) · [日本語](README_JA.md) · [한국어](README_KO.md)
 
-![Version](https://img.shields.io/badge/version-2.0.0-blue) ![Languages](https://img.shields.io/badge/languages-Multilingual-brightgreen) ![Type](https://img.shields.io/badge/type-Skill-lightgrey)
+![Version](https://img.shields.io/badge/version-2.1.0-blue) ![Languages](https://img.shields.io/badge/languages-Multilingual-brightgreen) ![Type](https://img.shields.io/badge/type-Skill-lightgrey)
 
 Tech Explainer is a universal technical explanation skill for a global audience. It does more than summarize or rephrase expert material: it identifies unfamiliar concepts, maps prerequisites, explains real technical mechanisms, and builds a learning path through source traceability, terminology management, diagrams, and quality review.
 
@@ -18,6 +18,7 @@ Tech Explainer is a universal technical explanation skill for a global audience.
 - [Seven-Dimension Quality Review](#seven-dimension-quality-review)
 - [Quick Start](#quick-start)
 - [Project Structure](#project-structure)
+- [Technical Illustration Pipeline](#technical-illustration-pipeline)
 - [Companion Skills](#companion-skills)
 
 ## Capabilities
@@ -53,7 +54,8 @@ The repository currently provides project documentation in Simplified Chinese, E
 4. **Explain mechanisms:** Combine precise definitions, useful analogies, and the actual technical process.
 5. **Trace to the source:** Link explanations to verifiable source locations; never guess pages or sections.
 6. **Manage terminology and diagrams:** Audit new terms, build a glossary, and design diagrams for key mechanisms.
-7. **Review and revise:** Run the seven-dimension review, fix confirmed issues, and recheck affected content.
+7. **Produce diagrams:** Specify structure first, generate visual assets, and typeset all critical labels with SVG or deterministic rendering.
+8. **Review and revise:** Run the seven-dimension review and illustration quality gates; fix confirmed issues and recheck affected content.
 
 ## Seven-Dimension Quality Review
 
@@ -113,6 +115,20 @@ tech-explainer/
 └── tests/
     └── internationalization-test-cases.md
 ~~~
+
+## Technical Illustration Pipeline
+
+Version 2.1.0 adds a production workflow for technical illustrations. Use AI for visual assets such as chalkboard textures and hand-drawn objects; render Chinese text, technical labels, API paths, code, and chart annotations as real text with SVG or a deterministic typesetting tool. Before delivery, check font coverage, clipping, overlap, arrow direction, sequence logic, diagram consistency, and export dimensions.
+
+- [Illustration style rules](references/illustration-style.md)
+- [Typography rules](references/typography-rules.md)
+- [Chinese rendering rules](references/chinese-rendering.md)
+- [Technical accuracy rules](references/technical-accuracy.md)
+- [Illustration quality gates](references/quality-gates.md)
+- [Chalkboard template](templates/chalkboard-style.md)
+- [Sequence diagram template](templates/sequence-diagram.md)
+- [SVG validator](scripts/validate_svg.py)
+- [SVG renderer](scripts/render_svg.py)
 
 ## Companion Skills
 
