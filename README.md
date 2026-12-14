@@ -4,7 +4,7 @@
 
 [简体中文](README.md) · [繁體中文](README_ZH-TW.md) · [English](README_EN.md) · [日本語](README_JA.md) · [한국어](README_KO.md)
 
-![Version](https://img.shields.io/badge/version-2.0.0-blue) ![Languages](https://img.shields.io/badge/languages-Multilingual-brightgreen) ![License](https://img.shields.io/badge/type-Skill-lightgrey)
+![Version](https://img.shields.io/badge/version-2.1.0-blue) ![Languages](https://img.shields.io/badge/languages-Multilingual-brightgreen) ![License](https://img.shields.io/badge/type-Skill-lightgrey)
 
 Tech Explainer 是一个面向全球用户的通用技术知识讲解 Skill。它不只是压缩或改写专家文档，而是从目标读者的知识基础出发，识别概念、梳理前置依赖、解释真实技术机制，并通过源文档回指、术语表、配图和质量评审建立完整的理解路径。
 
@@ -18,6 +18,7 @@ Tech Explainer 是一个面向全球用户的通用技术知识讲解 Skill。�
 - [七维质量评审](#七维质量评审)
 - [快速开始](#快速开始)
 - [项目结构](#项目结构)
+- [技术图解生产流水线](#技术图解生产流水线)
 - [协作技能](#协作技能)
 
 ## 核心能力
@@ -53,7 +54,8 @@ Tech Explainer 是一个面向全球用户的通用技术知识讲解 Skill。�
 4. **讲解机制**：用准确定义、必要类比和真实技术流程建立理解。
 5. **建立回指**：将解释关联到源文档可验证的位置，不猜测页码或章节。
 6. **治理术语与配图**：审计新增术语，建立术语表，并为关键机制设计图示。
-7. **评审与修订**：执行七维质量评审，修复确认的问题并复核受影响内容。
+7. **图解生产**：先定义图表结构，再用 AI 制作视觉元素、用 SVG/程序精确排版文字。
+8. **评审与修订**：执行七维质量评审及图解质量门禁，修复确认的问题并复核受影响内容。
 
 ## 七维质量评审
 
@@ -113,6 +115,20 @@ tech-explainer/
 └── tests/
     └── internationalization-test-cases.md
 ~~~
+
+## 技术图解生产流水线
+
+v2.1.0 增加独立的技术插图生产规范：AI 负责黑板纹理、手绘元素和视觉素材；中文正文、技术术语、API、代码及图表标签通过 SVG/程序化排版真实渲染，避免图像模型直接绘制长段文字造成错字。交付前检查字体覆盖、文字裁切、箭头方向、时序逻辑、图表一致性和输出尺寸。
+
+- [插图风格规范](references/illustration-style.md)
+- [字体与排版规范](references/typography-rules.md)
+- [中文文字渲染规范](references/chinese-rendering.md)
+- [技术准确性规范](references/technical-accuracy.md)
+- [图解质量门禁](references/quality-gates.md)
+- [黑板风模板](templates/chalkboard-style.md)
+- [时序图模板](templates/sequence-diagram.md)
+- [SVG 校验脚本](scripts/validate_svg.py)
+- [SVG 导出脚本](scripts/render_svg.py)
 
 ## 协作技能
 
