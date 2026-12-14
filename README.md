@@ -106,12 +106,24 @@ tech-explainer/
 ├── README_JA.md
 ├── README_KO.md
 ├── references/
+│   ├── illustration-style.md
+│   ├── typography-rules.md
+│   ├── chinese-rendering.md
+│   ├── technical-accuracy.md
+│   ├── quality-gates.md
 │   ├── language-policy.md
 │   ├── terminology-guidelines.md
 │   ├── localization-guidelines.md
 │   └── quality-review.md
 ├── templates/
+│   ├── chalkboard-style.md
+│   ├── technical-diagram.md
+│   ├── sequence-diagram.md
+│   ├── architecture-diagram.md
 │   └── explanation-template.md
+├── scripts/
+│   ├── validate_svg.py
+│   └── render_svg.py
 └── tests/
     └── internationalization-test-cases.md
 ~~~
